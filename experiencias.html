@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiencias | Oasis Azul</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="logo"><a href="index.html">OASIS <span class="acento">AZUL</span></a></div>
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="habitaciones.html">Habitaciones</a></li>
+            <li><a href="experiencias.html" class="activo">Experiencias</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="cuenta.html" id="enlace-cuenta" class="btn-cuenta">Iniciar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="seccion franja-arena" style="padding-top:60px;">
+    <div class="encabezado-seccion">
+        <span class="eyebrow">Experiencias</span>
+        <h2>Paisajes del desierto del norte</h2>
+        <p>Pozas turquesa, dunas doradas, sierras de piedra y palmares escondidos: cada destino tiene su propio carácter.</p>
+    </div>
+    <div class="rejilla" id="grid-destinos">
+        <div class="estado-vacio">Cargando experiencias…</div>
+    </div>
+</section>
+
+<footer class="pie">
+    <div class="pie-rejilla">
+        <div>
+            <div class="logo" style="margin-bottom:14px;">OASIS <span class="acento">AZUL</span></div>
+            <p style="color:rgba(250,246,236,0.7); max-width: 320px;">Hospedaje boutique en los oasis y desiertos del norte de México.</p>
+        </div>
+        <div>
+            <h4>Explorar</h4>
+            <ul>
+                <li><a href="habitaciones.html">Habitaciones</a></li>
+                <li><a href="experiencias.html">Experiencias</a></li>
+                <li><a href="testimonios.html">Testimonios</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Cuenta</h4>
+            <ul>
+                <li><a href="cuenta.html">Iniciar sesión</a></li>
+                <li><a href="cuenta.html#registro">Crear cuenta</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-base">© 2026 Oasis Azul. Proyecto académico de reservaciones de hotel.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/scripts.js"></script>
+<script>
+    cargarDestinos("grid-destinos");
+</script>
+</body>
+</html>

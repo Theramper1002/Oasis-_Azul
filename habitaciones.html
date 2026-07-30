@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habitaciones | Oasis Azul</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="logo"><a href="index.html">OASIS <span class="acento">AZUL</span></a></div>
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="habitaciones.html" class="activo">Habitaciones</a></li>
+            <li><a href="experiencias.html">Experiencias</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="cuenta.html" id="enlace-cuenta" class="btn-cuenta">Iniciar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="seccion franja-arena" style="padding-top:60px; padding-bottom:40px;">
+    <div class="encabezado-seccion">
+        <span class="eyebrow">Hospedaje</span>
+        <h2>Todas las habitaciones</h2>
+        <p>Filtra por hotel, fechas, huéspedes o precio para encontrar tu próximo oasis (RF09 - Consulta).</p>
+    </div>
+
+    <form class="buscador contenedor" id="form-filtros" style="max-width:960px; margin:0 auto;" onsubmit="return false;">
+        <input type="hidden" id="filtro-texto">
+        <select id="filtro-hotel">
+            <option value="">Todos los hoteles</option>
+        </select>
+        <input type="date" id="filtro-entrada" aria-label="Fecha de entrada">
+        <input type="date" id="filtro-salida" aria-label="Fecha de salida">
+        <input type="number" id="filtro-huespedes" placeholder="Huéspedes" min="1">
+        <input type="number" id="filtro-precio" placeholder="Precio máx (MXN)" min="0">
+        <button type="button" class="btn btn-primario" id="btn-filtrar">Buscar</button>
+        <button type="button" class="btn btn-secundario" id="btn-limpiar-filtros">Limpiar</button>
+    </form>
+</section>
+
+<section class="seccion" style="padding-top:40px;">
+    <div class="rejilla" id="grid-habitaciones">
+        <div class="estado-vacio">Cargando habitaciones…</div>
+    </div>
+</section>
+
+<footer class="pie">
+    <div class="pie-rejilla">
+        <div>
+            <div class="logo" style="margin-bottom:14px;">OASIS <span class="acento">AZUL</span></div>
+            <p style="color:rgba(250,246,236,0.7); max-width: 320px;">Hospedaje boutique en los oasis y desiertos del norte de México.</p>
+        </div>
+        <div>
+            <h4>Explorar</h4>
+            <ul>
+                <li><a href="habitaciones.html">Habitaciones</a></li>
+                <li><a href="experiencias.html">Experiencias</a></li>
+                <li><a href="testimonios.html">Testimonios</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Cuenta</h4>
+            <ul>
+                <li><a href="cuenta.html">Iniciar sesión</a></li>
+                <li><a href="cuenta.html#registro">Crear cuenta</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-base">© 2026 Oasis Azul. Proyecto académico de reservaciones de hotel.</div>
+</footer>
+
+<!-- ===================== MODAL DE RESERVACIÓN (RF08 - Transacción) ===================== -->
+<div class="modal-fondo" id="modal-reserva-fondo">
+    <div class="modal-caja">
+        <h3 id="modal-reserva-titulo">Reservar habitación</h3>
+        <p id="modal-reserva-subtitulo" style="margin-top:-10px; color:var(--tinta-suave);"></p>
+        <div id="modal-reserva-mensaje" class="mensaje-formulario"></div>
+
+        <div id="modal-reserva-necesita-login" class="oculto">
+            <p>Necesitas iniciar sesión como cliente para reservar.</p>
+            <a href="cuenta.html" class="btn btn-primario btn-bloque">Iniciar sesión</a>
+        </div>
+
+        <form id="form-reserva">
+            <div class="campo">
+                <label for="reserva-entrada">Fecha de entrada</label>
+                <input type="date" id="reserva-entrada" required>
+            </div>
+            <div class="campo">
+                <label for="reserva-salida">Fecha de salida</label>
+                <input type="date" id="reserva-salida" required>
+            </div>
+            <div class="campo">
+                <label for="reserva-huespedes">Huéspedes</label>
+                <input type="number" id="reserva-huespedes" min="1" value="2" required>
+            </div>
+            <p style="font-family:var(--fuente-etiqueta); text-transform:uppercase; letter-spacing:0.04em; font-size:0.85rem; color:var(--tinta-suave);">
+                Total estimado: <span id="reserva-total" style="color:var(--terracota); font-family:var(--fuente-display); font-size:1.1rem;">$0 MXN</span>
+            </p>
+            <div class="modal-acciones">
+                <button type="button" class="btn btn-secundario" id="modal-reserva-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-turquesa">Confirmar reservación</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/scripts.js"></script>
+<script src="js/reservas.js"></script>
+</body>
+</html>

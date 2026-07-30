@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de administración | Oasis Azul</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="logo">OASIS <span class="acento">AZUL</span></div>
+        <ul class="admin-nav" id="admin-nav">
+            <li><button type="button" class="activo" data-seccion="resumen"><span class="icono-punto"></span> Resumen</button></li>
+            <li><button type="button" data-seccion="clientes"><span class="icono-punto"></span> Clientes</button></li>
+            <li><button type="button" data-seccion="destinos"><span class="icono-punto"></span> Destinos</button></li>
+            <li><button type="button" data-seccion="hoteles"><span class="icono-punto"></span> Hoteles</button></li>
+            <li><button type="button" data-seccion="habitaciones"><span class="icono-punto"></span> Habitaciones</button></li>
+            <li><button type="button" data-seccion="servicios"><span class="icono-punto"></span> Servicios</button></li>
+            <li><button type="button" data-seccion="empleados"><span class="icono-punto"></span> Empleados</button></li>
+            <li><button type="button" data-seccion="reservaciones"><span class="icono-punto"></span> Reservaciones</button></li>
+        </ul>
+        <div class="admin-salir">
+            <p style="color:rgba(250,246,236,0.6); font-size:0.85rem; margin-bottom:10px;" id="admin-nombre">Sesión de administrador</p>
+            <button type="button" id="btn-logout" class="btn btn-secundario btn-bloque" style="border-color:rgba(250,246,236,0.4); color:var(--hueso);">Cerrar sesión</button>
+            <a href="index.html" class="btn btn-bloque" style="margin-top:8px; color:rgba(250,246,236,0.7); text-align:center; font-size:0.85rem;">← Volver al sitio</a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <div class="admin-topbar">
+            <button class="admin-hamburger" id="admin-hamburger" aria-label="Abrir menú">☰</button>
+            <h2 id="admin-titulo" style="margin:0;">Resumen</h2>
+            <span></span>
+        </div>
+
+        <!-- ===================== RESUMEN ===================== -->
+        <section class="admin-seccion activa" id="seccion-resumen">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Consulta general del sistema (RF09).</p>
+            </div>
+            <div class="rejilla" id="grid-resumen" style="grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); margin-bottom:34px;">
+                <div class="estado-vacio">Cargando resumen…</div>
+            </div>
+            <h3 style="margin-bottom:14px;">Últimas reservaciones</h3>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Cliente</th><th>Habitación</th><th>Fechas</th><th>Total</th><th>Estado</th></tr></thead>
+                    <tbody id="tabla-resumen-reservaciones"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== CLIENTES ===================== -->
+        <section class="admin-seccion" id="seccion-clientes">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Personas registradas para reservar en Oasis Azul.</p>
+                <button class="btn btn-primario" data-agregar="clientes">+ Agregar cliente</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Nombre</th><th>Correo</th><th>País</th><th>Teléfono</th><th></th></tr></thead>
+                    <tbody id="tabla-clientes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== DESTINOS ===================== -->
+        <section class="admin-seccion" id="seccion-destinos">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Experiencias y paisajes que se muestran en el sitio público.</p>
+                <button class="btn btn-primario" data-agregar="destinos">+ Agregar destino</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Nombre</th><th>Región</th><th>Categoría</th><th>Temporada</th><th></th></tr></thead>
+                    <tbody id="tabla-destinos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== HOTELES ===================== -->
+        <section class="admin-seccion" id="seccion-hoteles">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Propiedades de Oasis Azul en el norte de México.</p>
+                <button class="btn btn-primario" data-agregar="hoteles">+ Agregar hotel</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Nombre</th><th>Ciudad</th><th>Región</th><th>Teléfono</th><th></th></tr></thead>
+                    <tbody id="tabla-hoteles"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== HABITACIONES ===================== -->
+        <section class="admin-seccion" id="seccion-habitaciones">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Habitaciones disponibles por hotel.</p>
+                <button class="btn btn-primario" data-agregar="habitaciones">+ Agregar habitación</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Hotel</th><th>Tipo</th><th>Capacidad</th><th>Camas</th><th>Precio</th><th></th></tr></thead>
+                    <tbody id="tabla-habitaciones"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== SERVICIOS ===================== -->
+        <section class="admin-seccion" id="seccion-servicios">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Servicios y actividades que ofrece cada hotel.</p>
+                <button class="btn btn-primario" data-agregar="servicios">+ Agregar servicio</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Hotel</th><th>Servicio</th><th>Descripción</th><th></th></tr></thead>
+                    <tbody id="tabla-servicios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== EMPLEADOS ===================== -->
+        <section class="admin-seccion" id="seccion-empleados">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Personal que trabaja en cada hotel (RF07).</p>
+                <button class="btn btn-primario" data-agregar="empleados">+ Agregar empleado</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Nombre</th><th>Puesto</th><th>Hotel</th><th>Teléfono</th><th></th></tr></thead>
+                    <tbody id="tabla-empleados"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== RESERVACIONES ===================== -->
+        <section class="admin-seccion" id="seccion-reservaciones">
+            <div class="admin-encabezado">
+                <p style="margin:0; color:var(--tinta-suave);">Transacciones de reservación creadas por los clientes (RF08).</p>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-datos">
+                    <thead><tr><th>Cliente</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Noches</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+                    <tbody id="tabla-reservaciones"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ===================== MODAL COMPARTIDO (agregar / editar) ===================== -->
+<div class="modal-fondo" id="modal-fondo">
+    <div class="modal-caja">
+        <h3 id="modal-titulo">Agregar</h3>
+        <div id="modal-mensaje" class="mensaje-formulario"></div>
+        <form id="modal-form">
+            <div id="modal-campos"></div>
+            <div class="modal-acciones">
+                <button type="button" class="btn btn-secundario" id="modal-cancelar">Cancelar</button>
+                <button type="submit" class="btn btn-primario">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

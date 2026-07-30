@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oasis Azul | Hospedaje en el desierto del norte de México</title>
+<meta name="description" content="Hoteles boutique junto a manantiales y pozas turquesa del desierto del norte de México.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="logo"><a href="index.html">OASIS <span class="acento">AZUL</span></a></div>
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="index.html" class="activo">Inicio</a></li>
+            <li><a href="habitaciones.html">Habitaciones</a></li>
+            <li><a href="experiencias.html">Experiencias</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="cuenta.html" id="enlace-cuenta" class="btn-cuenta">Iniciar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="hero">
+    <div class="hero-contenido">
+        <span class="eyebrow">Norte de México · Desierto y manantiales</span>
+        <h1>Un oasis entre dunas, para descansar como el agua que no se agota</h1>
+        <p class="subtitulo">Hospédate junto a pozas turquesa, dunas doradas y sierras de piedra caliza. Hoteles boutique pensados para el silencio del desierto.</p>
+
+        <form class="buscador" id="form-buscador-hero" onsubmit="return false;">
+            <input type="text" id="hero-destino" placeholder="¿A qué destino viajas? (ej. Cuatro Ciénegas)">
+            <input type="date" id="hero-fecha" aria-label="Fecha de llegada">
+            <input type="number" id="hero-huespedes" placeholder="Huéspedes" min="1" value="2">
+            <button type="button" class="btn btn-primario" id="btn-buscar-hero">Buscar</button>
+        </form>
+    </div>
+</main>
+
+<div class="divisor-agua" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path d="M0,30 C150,60 350,0 600,30 C850,60 1050,0 1200,30 L1200,60 L0,60 Z" fill="#EDE3D0"></path>
+    </svg>
+</div>
+
+<section class="seccion franja-arena">
+    <div class="encabezado-seccion">
+        <span class="eyebrow">Experiencias</span>
+        <h2>Paisajes que solo existen en el norte</h2>
+        <p>Del manantial escondido entre dunas a la sierra que corta el desierto en dos.</p>
+    </div>
+    <div class="rejilla" id="grid-destinos">
+        <!-- Se llenará dinámicamente desde /api/destinos -->
+        <div class="estado-vacio">Cargando destinos…</div>
+    </div>
+    <p class="centro-texto mt-40"><a href="experiencias.html" class="btn btn-secundario">Ver todas las experiencias</a></p>
+</section>
+
+<section class="seccion franja-tinta">
+    <div class="encabezado-seccion">
+        <span class="eyebrow">Por qué Oasis Azul</span>
+        <h2>Hospedaje construido con el mismo material que el paisaje</h2>
+    </div>
+    <div class="rejilla" style="grid-template-columns: repeat(auto-fit, minmax(220px,1fr));">
+        <div class="tarjeta" style="background:transparent; border-color: rgba(250,246,236,0.15); box-shadow:none;">
+            <div class="tarjeta-cuerpo">
+                <h3 style="color:var(--hueso)">Agua de manantial</h3>
+                <p>Albercas y pozas alimentadas por agua natural, no de pipa ni cloradas en exceso.</p>
+            </div>
+        </div>
+        <div class="tarjeta" style="background:transparent; border-color: rgba(250,246,236,0.15); box-shadow:none;">
+            <div class="tarjeta-cuerpo">
+                <h3 style="color:var(--hueso)">Arquitectura de adobe</h3>
+                <p>Construcciones frescas de día y tibias de noche, como las casas del desierto de toda la vida.</p>
+            </div>
+        </div>
+        <div class="tarjeta" style="background:transparent; border-color: rgba(250,246,236,0.15); box-shadow:none;">
+            <div class="tarjeta-cuerpo">
+                <h3 style="color:var(--hueso)">Guías locales</h3>
+                <p>Cada experiencia la conduce alguien que nació viendo esas dunas y esas pozas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="encabezado-seccion">
+        <span class="eyebrow">Hospedaje</span>
+        <h2>Habitaciones para cada forma de descansar</h2>
+    </div>
+    <div class="rejilla" id="grid-habitaciones">
+        <div class="estado-vacio">Cargando habitaciones…</div>
+    </div>
+    <p class="centro-texto mt-40"><a href="habitaciones.html" class="btn btn-secundario">Ver todas las habitaciones</a></p>
+</section>
+
+<footer class="pie">
+    <div class="pie-rejilla">
+        <div>
+            <div class="logo" style="margin-bottom:14px;">OASIS <span class="acento">AZUL</span></div>
+            <p style="color:rgba(250,246,236,0.7); max-width: 320px;">Hospedaje boutique en los oasis y desiertos del norte de México.</p>
+        </div>
+        <div>
+            <h4>Explorar</h4>
+            <ul>
+                <li><a href="habitaciones.html">Habitaciones</a></li>
+                <li><a href="experiencias.html">Experiencias</a></li>
+                <li><a href="testimonios.html">Testimonios</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Cuenta</h4>
+            <ul>
+                <li><a href="cuenta.html">Iniciar sesión</a></li>
+                <li><a href="cuenta.html#registro">Crear cuenta</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-base">© 2026 Oasis Azul. Proyecto académico de reservaciones de hotel.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/scripts.js"></script>
+<script>
+    cargarDestinos("grid-destinos", 4);
+    cargarHabitaciones("grid-habitaciones", { limite: 3 });
+
+    document.getElementById("btn-buscar-hero").addEventListener("click", () => {
+        const destino = document.getElementById("hero-destino").value.trim();
+        const fecha = document.getElementById("hero-fecha").value;
+        const huespedes = document.getElementById("hero-huespedes").value;
+
+        const params = new URLSearchParams();
+        if (destino) params.set("texto", destino);
+        if (huespedes) params.set("capacidadMinima", huespedes);
+        if (fecha) {
+            const entrada = new Date(fecha + "T00:00:00");
+            const salida = new Date(entrada);
+            salida.setDate(salida.getDate() + 1);
+            params.set("entrada", fecha);
+            params.set("salida", salida.toISOString().slice(0, 10));
+        }
+        window.location.href = "habitaciones.html?" + params.toString();
+    });
+</script>
+</body>
+</html>

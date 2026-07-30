@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi perfil | Oasis Azul</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="logo"><a href="index.html">OASIS <span class="acento">AZUL</span></a></div>
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="habitaciones.html">Habitaciones</a></li>
+            <li><a href="experiencias.html">Experiencias</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="#" id="btn-logout" class="btn-cuenta">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="seccion franja-arena" style="padding-top:60px; min-height:80vh;">
+    <div class="contenedor" style="max-width:820px;">
+        <div class="perfil-encabezado">
+            <div class="perfil-avatar" id="perfil-inicial">?</div>
+            <div>
+                <span class="eyebrow">Mi cuenta</span>
+                <h2 id="perfil-nombre" style="margin:0;">Cargando…</h2>
+            </div>
+        </div>
+
+        <div class="perfil-datos-rejilla">
+            <div class="perfil-dato">
+                <span class="eyebrow">Correo</span>
+                <p id="perfil-email" style="margin:0;">—</p>
+            </div>
+            <div class="perfil-dato">
+                <span class="eyebrow">Teléfono</span>
+                <p id="perfil-telefono" style="margin:0;">—</p>
+            </div>
+            <div class="perfil-dato">
+                <span class="eyebrow">País</span>
+                <p id="perfil-pais" style="margin:0;">—</p>
+            </div>
+            <div class="perfil-dato">
+                <span class="eyebrow">Cliente desde</span>
+                <p id="perfil-fecha" style="margin:0;">—</p>
+            </div>
+        </div>
+
+        <div class="tarjeta" style="margin-top:40px;">
+            <div class="tarjeta-cuerpo">
+                <h3>Tus reservaciones</h3>
+                <div id="mis-reservaciones">
+                    <p>Cargando tus reservaciones…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>

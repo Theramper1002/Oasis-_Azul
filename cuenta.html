@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta | Oasis Azul</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="logo"><a href="index.html">OASIS <span class="acento">AZUL</span></a></div>
+    <nav class="nav-menu" id="nav-menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="habitaciones.html">Habitaciones</a></li>
+            <li><a href="experiencias.html">Experiencias</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="cuenta.html" id="enlace-cuenta" class="btn-cuenta activo">Iniciar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="seccion franja-arena" style="padding-top:60px; min-height:80vh;">
+    <div class="tarjeta-formulario">
+
+        <div class="tabs-cuenta" id="tabs-principales">
+            <button type="button" class="activo" data-panel="panel-login">Iniciar sesión</button>
+            <button type="button" data-panel="panel-registro">Crear cuenta</button>
+        </div>
+
+        <!-- ===================== LOGIN ===================== -->
+        <div id="panel-login">
+            <div class="tabs-cuenta" id="tabs-rol" style="background:transparent; padding:0; margin-bottom:24px; gap:8px;">
+                <button type="button" class="activo" data-rol="cliente" style="border:1.5px solid var(--linea); background:var(--hueso); color:var(--tinta);">Cliente</button>
+                <button type="button" data-rol="admin" style="border:1.5px solid var(--linea); background:var(--hueso); color:var(--tinta);">Administrador</button>
+            </div>
+
+            <div id="mensaje-login" class="mensaje-formulario"></div>
+
+            <form id="form-login-cliente">
+                <div class="campo">
+                    <label for="lc-email">Correo electrónico</label>
+                    <input type="email" id="lc-email" required autocomplete="email">
+                </div>
+                <div class="campo">
+                    <label for="lc-password">Contraseña</label>
+                    <input type="password" id="lc-password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primario btn-bloque">Entrar como cliente</button>
+            </form>
+
+            <form id="form-login-admin" class="oculto">
+                <div class="campo">
+                    <label for="la-usuario">Usuario</label>
+                    <input type="text" id="la-usuario" required autocomplete="username">
+                </div>
+                <div class="campo">
+                    <label for="la-password">Contraseña</label>
+                    <input type="password" id="la-password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-turquesa btn-bloque">Entrar como administrador</button>
+            </form>
+        </div>
+
+        <!-- ===================== REGISTRO ===================== -->
+        <div id="panel-registro" class="oculto">
+            <div id="mensaje-registro" class="mensaje-formulario"></div>
+            <form id="form-registro">
+                <div class="campo">
+                    <label for="rc-nombre">Nombre completo</label>
+                    <input type="text" id="rc-nombre" required>
+                </div>
+                <div class="campo">
+                    <label for="rc-email">Correo electrónico</label>
+                    <input type="email" id="rc-email" required>
+                </div>
+                <div class="campo">
+                    <label for="rc-password">Contraseña</label>
+                    <input type="password" id="rc-password" required minlength="4">
+                </div>
+                <div class="campo">
+                    <label for="rc-pais">País</label>
+                    <input type="text" id="rc-pais" required value="México">
+                </div>
+                <div class="campo">
+                    <label for="rc-telefono">Teléfono</label>
+                    <input type="tel" id="rc-telefono" required>
+                </div>
+                <button type="submit" class="btn btn-primario btn-bloque">Crear mi cuenta</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/cuenta.js"></script>
+</body>
+</html>
